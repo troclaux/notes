@@ -10,6 +10,7 @@
   - perform data science tasks
 
 - `import pandas as pd`: importing pandas
+- built on top of numpy
 
 ## data structures
 

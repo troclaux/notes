@@ -23,15 +23,18 @@
   - the user focuses only on using the service
   - pay for machine runtime
   - e.g. AWS RDS, Google Cloud SQL
-- private cloud: cloud infrastructure that is operated solely for a single organization
-  - IBM cloud private
-- public cloud: cloud infrastructure that is available to the general public
-  - AWS, Azure, GCP
 - Compute: CPU
 - Memory: RAM
 - Storage: Data
 - Database: Storing data in a structured way
 - Network: Routers, switches, DNS servers
+
+- private cloud: cloud infrastructure that is operated solely for a single organization
+  - IBM cloud private
+- public cloud: cloud infrastructure that is available to the general public
+  - AWS, Azure, GCP
+- hybrid cloud: combination of private and public cloud
+  - e.g. sensitive data in private cloud, less sensitive data in public cloud
 
 - advantages of cloud computing
   - on-demand resources can be provisioned without human interaction

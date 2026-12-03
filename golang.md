@@ -15,6 +15,7 @@
 - statically typed
 - compiled language
 - has garbage collection
+- strongly typed language
 - functions are values (i.e. first-class citizens)
 - hoisted declarations: variables and functions can be used before they are declared
 - no implicit type casting
@@ -1582,6 +1583,30 @@ func getUserCode(url string) int {
 - `http.StatusOk` is a constant that represents the status code 200
 - `http.StatusCreated` is a constant that represents the status code 201
 - `http.StatusNotFound` is a constant that represents the status code 404
+
+##### parsing content-type multipart/form-data
+
+```go
+func (cfg *apiConfig) handlerUploadThumbnail(w http.ResponseWriter, r *http.Request) {
+  // validate the request
+
+  // define maxMemory as 10MB
+  const maxMemory = 10 << 20
+  // any data beyond maxMemory will be stored in temporary files
+  r.ParseMultipartForm(maxMemory)
+
+  // "thumbnail" should match the HTML form input name
+  // retrieves the file from the form where "thumbnail" is the name attribute in your html form
+  file, header, err := r.FormFile("thumbnail")
+  if err != nil {
+    respondWithError(w, http.StatusBadRequest, "Unable to parse form file", err)
+    return
+  }
+
+  defer file.Close()
+  // `file` is an `io.Reader` that we can read from to get the image data
+}
+```
 
 #### API functions
 

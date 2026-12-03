@@ -458,3 +458,25 @@ services:
   - use this name within `docker compose.yml` file to reference this service (like in `depends_on` or networks)
 - `nextjs_app`: container name
   - this is the name that appears when you run docker CLI commands (e.g. `docker ps`, `docker logs`)
+
+---
+
+## how to pass environment variables to docker containers safely
+
+```Dockerfile
+FROM python :3.9-slim
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y curl
+
+COPY ./requirements.txt /app
+
+RUN --mount=type=secret,id=token \
+  export $(cat /run/secrets/token | xargs) && \
+  pip install --no-cache-dir -r requirements.txt
+
+COPY . /app
+
+CMD ["python", "app.py"]
+```

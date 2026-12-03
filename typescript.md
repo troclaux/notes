@@ -43,9 +43,9 @@ let tuple: [string, number] = ["Alice", 25];
 
 // union types
 let value: string | number;
-let value = "Hello";  // Valid
-let value = 42;       // Valid
-// let value = true;  // Error: Type 'boolean' is not assignable to type 'string | number'
+value = "Hello";  // Valid
+value = 42;       // Valid
+// value = true;  // Error: Type 'boolean' is not assignable to type 'string | number'
 
 // type alias
 type StringOrNumber = string | number;

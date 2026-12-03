@@ -188,6 +188,20 @@ def get_person_name(one_person: Person):
     return one_person.name
 ```
 
+#### metadata annotations
+
+> used to attach additional information to variables or function parameters without affecting their runtime behavior
+
+```python
+from typing import Annotated
+
+def say_hello(name: Annotated[str, "this is just metadata"]) -> str:
+    return f"Hello {name}"
+```
+
+- the type of `name` is still `str`
+- `"this is just metadata"` is just additional information that can be used by tools or libraries for documentation, validation
+
 ## if else
 
 ```python
@@ -560,6 +574,36 @@ class Settings(BaseSettings):
 settings = Settings()
 print(settings.app_name, settings.debug)
 ```
+
+## virtual environments
+
+> isolated python environment that allows you to manage dependencies for different projects separately
+
+- useful when working on multiple projects with different dependencies or versions
+- common tools:
+    - venv: built-in module to create virtual environments
+    - virtualenv: third-party tool to create virtual environments
+    - conda: package and environment manager that supports multiple languages
+
+```bash
+# create a virtual environment named 'myenv'
+python -m venv .venv
+```
+
+- `-m`: call a module as a script
+- `venv`: module to create virtual environments
+- `.venv`: name of the virtual environment folder
+
+- activate the virtual environment
+    - windows: `.venv\Scripts\activate`
+    - mac/linux: `source .venv/bin/activate`
+
+> [!TIP]
+> you can name the virtual environment folder anything you want, but common names are `venv`, `.venv`, `env`, `.env`
+> everytime you install a new package, activate the environment again
+
+- `deactivate`: deactivate the virtual environment
+
 
 ## enums
 

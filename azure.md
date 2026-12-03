@@ -68,6 +68,7 @@
   - measure of how likely your data is to survive intact even in the face of hardware failures, disasters or other problems
 - scalability: ability of a system to increase or decrease its resources to meet changing demand
   - elasticity: automate scalability
+
 ## Azure CLI
 
 > CLI tool that allows users to manage and automate Azure resources and services from a terminal or script, supporting a wide range of operations like creating, managing and deleting resources across Azure's cloud platform
